@@ -1,0 +1,41 @@
+name: Promote Android channel (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Exact published Android Beta tag to verify and promote
+        type: string
+        required: true
+      approved:
+        description: This exact public release and channel promotion are authorized
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: android-beta-promotion
+  cancel-in-progress: false
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main' && inputs.approved
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: sdkmanager 'build-tools;36.0.0'
+      - name: Anonymous download, trust verification and atomic channel promotion
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANDROID_SIGNING_SHA256: ${{ vars.ANDROID_SIGNING_SHA256 }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: python .github/scripts/promote_android.py
