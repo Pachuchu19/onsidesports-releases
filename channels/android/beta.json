@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "platform": "android",
+  "channel": "beta",
+  "package_id": "com.onsidesports.mobile",
+  "version": "0.1.0-beta.1",
+  "version_code": 2,
+  "notes": "# OnSideSports 0.1.0-beta.1\n\nPrimera Beta de distribución directa para Android.\n\n- Acceso y registro con correo, confirmación y autenticación mediante Google.\n- Navegación Home y Partidos, permisos de ubicación opcionales y contenido demostrativo en Home.\n- Roles User y Admin protegidos por el backend.\n- Registro y edición administrativa de campos, fotografías privadas y transporte cercano.\n- Creación real de partidos con campo registrado o ubicación manual, fecha, aforo y precio informativo.\n- Gestión de jugadores por el creador y de capitanes por el creador o un administrador.\n- Catálogo local de Metro y Cercanías de Madrid con estaciones ordenadas por recorrido.\n- Comprobación automática y manual de actualizaciones, descarga verificada e instalación confirmada por Android.\n\nLa lista de espera y las estadísticas solo guardan su configuración. La verificación de jugadores está pendiente: los partidos restringidos no admiten incorporaciones. OnSideSports no gestiona pagos. Home conserva sus ejemplos identificados como demostración.\n",
+  "url": "https://github.com/Pachuchu19/onsidesports-releases/releases/download/android-beta-v0.1.0-beta.1/onsidesports-android-0.1.0-beta.1.apk",
+  "sha256": "e584e7a3c00ef91a89a663188688d943b289b843cd3ff4f2385e2267e107e653",
+  "size_bytes": 64368104,
+  "certificate_sha256": "9e13867cce2e1ace977479867348e41e5f149acd1ee39c891344c86c0016ba54",
+  "published_at": "2026-12-14T15:24:57.832304Z"
+}
