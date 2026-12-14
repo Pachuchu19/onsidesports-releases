@@ -2,7 +2,7 @@
 
 Repositorio público exclusivo de distribución de OnSideSports. El código de la aplicación y las migraciones permanecen en sus repositorios privados independientes.
 
-La responsabilidad inicial se amplía a **APK Android**. El nombre histórico del repositorio se conserva. No existe todavía una distribución de escritorio.
+**Repositorio canónico: Pachuchu19/onsidesports-releases.** Distribuye la aplicación OnSideSports para Android. Se ha renombrado el repositorio existente, conservando su historial. No existe una entrega de escritorio.
 
 Las entregas Android Beta usan tags `android-beta-vX.Y.Z-beta.N` y contienen solamente APK release firmado, manifiesto firmado, certificado público, SHA-256 y notas. La promoción verificada crea `channels/android/beta.json` y `beta.sig` después de comprobar la descarga pública. Stable y desktop no tienen manifiestos operativos mientras no existan entregas reales.
 

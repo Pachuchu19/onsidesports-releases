@@ -13,7 +13,7 @@ import urllib.request
 import urllib.error
 from urllib.parse import urlparse, urljoin, quote
 
-REPO='Pachuchu19/onsidesports-plataforma-releases'
+REPO='Pachuchu19/onsidesports-releases'
 MAX=250*1024*1024
 
 def fail(message): raise ValueError(message)
@@ -21,6 +21,15 @@ def run(args): return subprocess.check_output([str(x) for x in args],text=True,e
 def digest(path): return hashlib.file_digest(path.open('rb'),'sha256').hexdigest()
 
 def api(path,method='GET',payload=None,optional=False):
+    if os.environ.get('GITHUB_ACTIONS')!='true':
+        args=['gh','api',path,'--method',method]
+        if payload is not None:args+=['--input','-']
+        result=subprocess.run(args,input=None if payload is None else json.dumps(payload),text=True,encoding='utf-8',capture_output=True)
+        if result.returncode:
+            if optional and 'HTTP 404' in result.stderr:return None
+            fail('GitHub API local operation failed; verify the existing gh login and repository access')
+        return json.loads(result.stdout) if result.stdout else None
+    if not os.environ.get('GH_TOKEN'):fail('Automatic repository token required in Actions')
     req=urllib.request.Request('https://api.github.com/'+path,
       headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},
       method=method,data=None if payload is None else json.dumps(payload).encode())
