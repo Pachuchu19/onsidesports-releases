@@ -3,12 +3,12 @@
   "platform": "android",
   "channel": "beta",
   "package_id": "com.onsidesports.mobile",
-  "version": "0.1.0-beta.1",
-  "version_code": 2,
-  "notes": "# OnSideSports 0.1.0-beta.1\n\nPrimera Beta de distribución directa para Android.\n\n- Acceso y registro con correo, confirmación y autenticación mediante Google.\n- Navegación Home y Partidos, permisos de ubicación opcionales y contenido demostrativo en Home.\n- Roles User y Admin protegidos por el backend.\n- Registro y edición administrativa de campos, fotografías privadas y transporte cercano.\n- Creación real de partidos con campo registrado o ubicación manual, fecha, aforo y precio informativo.\n- Gestión de jugadores por el creador y de capitanes por el creador o un administrador.\n- Catálogo local de Metro y Cercanías de Madrid con estaciones ordenadas por recorrido.\n- Comprobación automática y manual de actualizaciones, descarga verificada e instalación confirmada por Android.\n\nLa lista de espera y las estadísticas solo guardan su configuración. La verificación de jugadores está pendiente: los partidos restringidos no admiten incorporaciones. OnSideSports no gestiona pagos. Home conserva sus ejemplos identificados como demostración.\n",
-  "url": "https://github.com/Pachuchu19/onsidesports-releases/releases/download/android-beta-v0.1.0-beta.1/onsidesports-android-0.1.0-beta.1.apk",
-  "sha256": "e584e7a3c00ef91a89a663188688d943b289b843cd3ff4f2385e2267e107e653",
-  "size_bytes": 64368104,
+  "version": "0.1.0-beta.2",
+  "version_code": 3,
+  "notes": "# OnSideSports 0.1.0-beta.2\n\nPartidos reales en Home y capitanes integrados en los jugadores.\n\n- Home muestra los partidos publicados en Supabase y abre sus detalles reales, sin encuentros ficticios.\n- Estados Próximo, En curso y Finalizado. El creador puede finalizar un partido iniciado; se mantiene visible 168 horas y su historial se conserva.\n- Los partidos en curso aparecen primero, los próximos se ordenan por distancia fiable o fecha y los finalizados por cierre más reciente.\n- Actualización del listado al volver de crear o gestionar partidos, al reanudar y al deslizar hacia abajo. Estados claros de carga, error y ausencia de encuentros.\n- Todo capitán es un jugador inscrito. Máximo tres capitanes por partido, validado en el servidor incluso ante asignaciones simultáneas.\n- «Seré el capitán» inscribe al creador como jugador y capitán en la misma operación, ocupando una plaza. Solo el creador incorpora jugadores; creador o Admin asignan capitanes entre los inscritos.\n- Las estaciones seleccionadas se guardan dentro del campo. Los catálogos de comunidades y transporte siguen incluidos en la aplicación.\n- Se mantienen autenticación por correo/Google y actualizaciones firmadas de Android.\n\nLa lista de espera y las estadísticas solo guardan su configuración. La verificación de jugadores está pendiente: los partidos restringidos no admiten incorporaciones. OnSideSports no gestiona pagos. La selección de equipos en tiempo real aún no está implementada.\n",
+  "url": "https://github.com/Pachuchu19/onsidesports-releases/releases/download/android-beta-v0.1.0-beta.2/onsidesports-android-0.1.0-beta.2.apk",
+  "sha256": "a7ae7a2a5e2e6c401798275db40c2129f97eef4e0a904cf410ff2616f6ca7c43",
+  "size_bytes": 64728300,
   "certificate_sha256": "9e13867cce2e1ace977479867348e41e5f149acd1ee39c891344c86c0016ba54",
-  "published_at": "2026-12-14T15:24:57.832304Z"
+  "published_at": "2026-12-15T10:57:38.780584Z"
 }
